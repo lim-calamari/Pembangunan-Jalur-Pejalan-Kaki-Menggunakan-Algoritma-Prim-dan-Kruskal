@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi MST - Jalur Pedestrian UNSRI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Muhammad Aditya Rayyan · 09021382530147</p>
+        <h1>Optimasi Jalur Pedestrian Kampus UNSRI Palembang</h1>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card graph-section" aria-labelledby="graphTitle">
+        <div class="card-header">
+          <div>
+            <h2 id="graphTitle">Jalur Pejalan kaki</h2>
+            <div class="card-note" id="edgeCount"></div>
+          </div>
+          <div class="legend" aria-label="Legenda graf">
+            <span><i></i>Jalur tersedia</span>
+            <span><i class="selected"></i>Jalur MST</span>
+          </div>
+        </div>
+        <svg id="graph" viewBox="0 0 1000 900" role="img" aria-label="Graf jalur pedestrian antargedung"></svg>
+      </section>
+
+      <aside class="side">
+        <section class="card" aria-labelledby="routeTitle">
+          <div class="card-header">
+            <h2 id="routeTitle">Tambah jalur</h2>
+          </div>
+          <div class="control-body">
+            <div class="form-grid">
+              <div>
+                <label for="selA">Gedung asal</label>
+                <select id="selA"></select>
+              </div>
+              <div>
+                <label for="selB">Gedung tujuan</label>
+                <select id="selB"></select>
+              </div>
+              <div class="wide">
+                <label for="inW">Jarak (meter)</label>
+                <input id="inW" type="number" min="1" step="any" placeholder="Contoh: 250">
+              </div>
+              <button id="addEdge" class="primary" type="button">Tambahkan jalur</button>
+            </div>
+            <div id="formMsg" role="status"></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="resultTitle">
+          <div class="card-header">
+            <div>
+              <h2 id="resultTitle">Perhitungan MST</h2>
+              <div class="card-note">MST meminimalkan total jarak jaringan, bukan rute antar dua gedung.</div>
+            </div>
+          </div>
+          <div class="control-body">
+            <div class="actions">
+              <button class="primary" type="button" data-algorithm="prim">Hitung dengan Prim</button>
+              <button class="primary" type="button" data-algorithm="kruskal">Hitung dengan Kruskal</button>
+              <button type="button" data-algorithm="both">Bandingkan kedua hasil</button>
+            </div>
+            <div id="resultBox">
+              <div class="notice">Belum ada hasil perhitungan.</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="card table-card" aria-labelledby="tableTitle">
+        <div class="card-header">
+          <h2 id="tableTitle">Daftar jalur</h2>
+          <button id="resetData" class="quiet" type="button">Reset data contoh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Gedung asal</th>
+                <th>Gedung tujuan</th>
+                <th>Jarak</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

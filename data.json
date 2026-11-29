@@ -1,0 +1,32 @@
+{
+  "vertices": [
+    { "code": "A", "name": "Gerbang Masuk UNSRI" },
+    { "code": "B", "name": "Kantor Pusat Administrasi" },
+    { "code": "C", "name": "UPT Bahasa" },
+    { "code": "D", "name": "Graha UNSRI" },
+    { "code": "E", "name": "Lapangan Sepak Bola" },
+    { "code": "F", "name": "Halte DAMRI" },
+    { "code": "G", "name": "Fakultas Teknik" },
+    { "code": "H", "name": "Fakultas Hukum" },
+    { "code": "I", "name": "Fakultas Kedokteran" },
+    { "code": "J", "name": "Perpustakaan UNSRI" }
+  ],
+  "edges": [
+    { "a": "A", "b": "B", "w": 450 },
+    { "a": "A", "b": "C", "w": 380 },
+    { "a": "C", "b": "D", "w": 220 },
+    { "a": "B", "b": "D", "w": 260 },
+    { "a": "D", "b": "E", "w": 300 },
+    { "a": "E", "b": "F", "w": 180 },
+    { "a": "A", "b": "F", "w": 150 },
+    { "a": "F", "b": "G", "w": 340 },
+    { "a": "B", "b": "G", "w": 400 },
+    { "a": "G", "b": "H", "w": 250 },
+    { "a": "D", "b": "H", "w": 350 },
+    { "a": "H", "b": "I", "w": 200 },
+    { "a": "E", "b": "I", "w": 310 },
+    { "a": "I", "b": "J", "w": 280 },
+    { "a": "G", "b": "J", "w": 420 },
+    { "a": "C", "b": "E", "w": 330 }
+  ]
+}
